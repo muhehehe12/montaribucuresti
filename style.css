@@ -1,0 +1,616 @@
+/* --- Design Tokens: Stil Curat, Local, Profesional pe Fundal Alb --- */
+:root {
+    --bg-pure: #FFFFFF;
+    --bg-light: #F4F7FA; /* Albăstrui foarte deschis, curat, asociat cu aerul rece */
+    --text-dark: #0F172A;
+    --text-muted: #475569;
+    --primary-blue: #0284C7; /* Albastru "Răcoare/Climă", profesional și tehnic */
+    --primary-blue-hover: #0369A1;
+    --border-color: #E2E8F0;
+    --font-global: 'Inter', sans-serif;
+    --transition-base: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-pure);
+    color: var(--text-dark);
+    font-family: var(--font-global);
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 80px 24px;
+}
+
+.section-gray {
+    background-color: var(--bg-light);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* --- Multilanguage Architecture --- */
+body.lang-ro .lang-en { display: none !important; }
+body.lang-en .lang-ro { display: none !important; }
+
+/* --- Preloader Stil Medical/Climatic --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-pure);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.6s ease;
+}
+
+.preloader-wrap {
+    text-align: center;
+    width: 180px;
+}
+
+.preloader-line {
+    width: 0%;
+    height: 3px;
+    background: var(--primary-blue);
+    margin-bottom: 12px;
+    animation: load-line 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.preloader-text {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+}
+
+@keyframes load-line {
+    to { width: 100%; }
+}
+
+/* --- Bară Navigare Adaptivă la Scroll --- */
+#main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition-base);
+    padding: 12px 0;
+}
+
+#main-nav.scrolled {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    padding: 16px 0;
+}
+
+.nav-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    color: var(--text-dark);
+}
+
+.logo span {
+    color: var(--primary-blue);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    transition: var(--transition-base);
+}
+
+.nav-item:hover {
+    color: var(--primary-blue);
+}
+
+.btn-nav {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary-blue);
+    border: 1px solid var(--primary-blue);
+    padding: 8px 18px;
+    border-radius: 4px;
+    transition: var(--transition-base);
+}
+
+.btn-nav:hover {
+    background: var(--primary-blue);
+    color: var(--bg-pure);
+}
+
+.lang-switcher {
+    display: flex;
+    gap: 6px;
+    border-left: 1px solid var(--border-color);
+    padding-left: 16px;
+}
+
+.lang-switcher button {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.lang-switcher button.active, .lang-switcher button:hover {
+    color: var(--primary-blue);
+}
+
+/* --- Hero Layout --- */
+#hero {
+    padding-top: 150px;
+    background: linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 100%);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+    align-items: center;
+    padding-top: 20px;
+    padding-bottom: 60px;
+}
+
+.badge {
+    display: inline-block;
+    background: #E0F2FE;
+    color: var(--primary-blue);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+#hero h1 {
+    font-size: clamp(34px, 4vw, 48px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+}
+
+#hero p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.btn-primary, .btn-secondary, .btn-submit-local {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 16px 32px;
+    border-radius: 6px;
+    transition: var(--transition-base);
+}
+
+.btn-primary {
+    background: var(--primary-blue);
+    color: var(--bg-pure);
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+}
+
+.btn-primary:hover {
+    background: var(--primary-blue-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-dark);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-light);
+    border-color: var(--text-muted);
+}
+
+/* --- Casete Foto Placeholder Profesionale --- */
+.photo-frame, .photo-frame-sub {
+    background: var(--bg-pure);
+    border: 1px solid var(--border-color);
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+}
+
+.placeholder-bg {
+    background: #E2E8F0;
+    width: 100%;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+    border-radius: 6px;
+    border: 1px dashed #CBD5E1;
+}
+
+.placeholder-bg span {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* --- Grid Convingeri și Încredere --- */
+.centered-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 64px auto;
+}
+
+.centered-header h2 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+}
+
+.centered-header p {
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+}
+
+.trust-card {
+    background: var(--bg-pure);
+    border: 1px solid var(--border-color);
+    padding: 40px;
+    border-radius: 12px;
+    transition: var(--transition-base);
+}
+
+.trust-card:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+    border-color: var(--primary-blue);
+    transform: translateY(-4px);
+}
+
+.card-num {
+    font-size: 36px;
+    font-weight: 800;
+    color: #E0F2FE;
+    margin-bottom: 20px;
+    line-height: 1;
+}
+
+.trust-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-dark);
+}
+
+.trust-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+/* --- Secțiunea Structură Pași / Metodă --- */
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.section-title-small {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--primary-blue);
+    display: block;
+    margin-bottom: 12px;
+}
+
+.steps-list {
+    list-style: none;
+    margin-top: 32px;
+}
+
+.steps-list li {
+    margin-bottom: 32px;
+    padding-left: 24px;
+    border-left: 3px solid var(--border-color);
+    transition: var(--transition-base);
+}
+
+.steps-list li:hover {
+    border-left-color: var(--primary-blue);
+}
+
+.steps-list strong {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.steps-list p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* --- Banner Finanțare --- */
+.pricing-banner {
+    background: var(--bg-pure);
+    border: 1px solid var(--border-color);
+    padding: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+}
+
+.banner-text {
+    max-width: 600px;
+}
+
+.pricing-banner h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.pricing-banner p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+/* --- Zona de Formular și Contact --- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+}
+
+.phone-box {
+    margin-top: 40px;
+    padding: 32px;
+    background: var(--bg-light);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.phone-box .label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.phone-link {
+    font-size: clamp(26px, 3.5vw, 36px);
+    font-weight: 800;
+    color: var(--primary-blue);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.form-container {
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+    padding: 48px;
+    border-radius: 12px;
+}
+
+.form-row {
+    margin-bottom: 24px;
+}
+
+.form-row label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.form-row input, .form-row select, .form-row textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-pure);
+    border-radius: 6px;
+    font-family: var(--font-global);
+    font-size: 14px;
+    color: var(--text-dark);
+    transition: var(--transition-base);
+}
+
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+.btn-submit-local {
+    width: 100%;
+    background: var(--primary-blue);
+    color: var(--bg-pure);
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-submit-local:hover {
+    background: var(--primary-blue-hover);
+}
+
+/* --- Footer --- */
+footer {
+    border-top: 1px solid var(--border-color);
+    padding: 40px 0;
+    background: var(--bg-light);
+}
+
+.footer-wrap {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--text-muted);
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* --- Buton WhatsApp Persistent - Vizibil în Dreapta --- */
+#whatsapp-widget {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 998;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: var(--bg-pure);
+    padding: 14px 22px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+    transition: var(--transition-base);
+    opacity: 0;
+    transform: translateY(15px);
+}
+
+#whatsapp-widget.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#whatsapp-widget:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(37, 211, 102, 0.45);
+}
+
+.wa-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.wa-text {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* --- Animații Scroll Reveal --- */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Media Queries Responsiv --- */
+@media (max-width: 992px) {
+    .hero-grid, .two-column, .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 56px;
+    }
+    .pricing-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px;
+    }
+    .nav-links {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 60px 20px;
+    }
+    #hero {
+        padding-top: 120px;
+    }
+    .hero-actions {
+        flex-direction: column;
+    }
+    #whatsapp-widget {
+        bottom: 24px;
+        right: 24px;
+        padding: 14px;
+    }
+    .wa-text {
+        display: none; /* Ascunde textul pe mobil, rămâne doar iconița */
+    }
+}
